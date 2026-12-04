@@ -29,9 +29,10 @@
   .brands{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:40px 0 100px}
   .card{position:relative;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .25s,border-color .25s;min-height:560px}
   .card:hover{transform:translateY(-8px);border-color:#3a4150}
-  /* Hele handdoek tonen op de beige achtergrond van de productfoto, niet bijsnijden */
+  /* Hele handdoek tonen op de beige achtergrond van de productfoto, niet bijsnijden. Alle kleuren liggen op elkaar en wisselen met een zachte overgang. */
   .card .photo{position:relative;height:420px;overflow:hidden;background:var(--pbg,#e8e2db)}
-  .card .photo img{width:100%;height:100%;object-fit:contain;padding:22px 0;transition:transform .6s ease}
+  .card .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:22px 0;opacity:0;transition:opacity .8s ease,transform .6s ease}
+  .card .photo img.on{opacity:1}
   .card:hover .photo img{transform:scale(1.05)}
   .card .body{padding:26px 26px 30px;display:flex;flex-direction:column;gap:12px;flex:1}
   .card .kicker{font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
@@ -67,16 +68,16 @@
 <section class="wrap">
   <div class="brands">
     <a href="padel.html" class="card padel">
-      <div class="photo" style="--pbg:rgb(232,226,219)"><img src="img/padel-hero.jpg" alt="The Third Set padelhanddoek met magneet en carabiner"></div>
+      <div class="photo" style="--pbg:rgb(232,226,219)"><img class="on" src="img/card/third-t-night.jpg" alt="The Third Set padel- en tennishanddoek met magneet en carabiner"></div>
       <div class="body">
         <span class="kicker">Padel &amp; Tennis</span>
         <h2 class="display">One more game.</h2>
-        <p>Compact voor je padeltas, magnetisch aan het hek van de court. Voor spelers die weten dat het nooit echt eindigt.</p>
-        <span class="go">Naar de padel-site →</span>
+        <p>Compact voor je padel- of tennistas, magnetisch aan het hek van de baan. Voor spelers die weten dat het nooit echt eindigt.</p>
+        <span class="go">Naar padel &amp; tennis →</span>
       </div>
     </a>
     <a href="golf.html" class="card golf">
-      <div class="photo" style="--pbg:rgb(233,228,222)"><img src="img/golf-detail-hero.jpg" alt="The 19th Hole golfhanddoek met magneet en carabiner"></div>
+      <div class="photo" style="--pbg:rgb(233,228,222)"><img class="on" src="img/card/golf-t-green.jpg" alt="The 19th Hole golfhanddoek met magneet en carabiner"></div>
       <div class="body">
         <span class="kicker">The 19th Hole · Golf</span>
         <h2 class="display">Great rounds.</h2>
@@ -85,7 +86,7 @@
       </div>
     </a>
     <a href="hockey.html" class="card hockey">
-      <div class="photo" style="--pbg:rgb(237,228,223)"><img src="img/hockey-detail-hero.jpg" alt="The Fifth Quarter hockeyhanddoek met magneet en carabiner"></div>
+      <div class="photo" style="--pbg:rgb(237,228,223)"><img class="on" src="img/card/hockey-t-navy.jpg" alt="The Fifth Quarter hockeyhanddoek met magneet en carabiner"></div>
       <div class="body">
         <span class="kicker">The Fifth Quarter · Hockey</span>
         <h2 class="display">Same game.</h2>
@@ -98,9 +99,43 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 The Third Set · Padel Goods · Golf Goods · Hockey Goods</span>
+    <span>© 2026 The Third Set · Padel &amp; Tennis Goods · Golf Goods · Hockey Goods</span>
     <span>One more game. A part of the game.</span>
   </div>
 </footer>
+<script>
+  /* Kaarten: de handdoek wisselt elke 3 seconden van kleur, door de zes kleuren van elke collectie */
+  const SETS = {
+    padel:  ['third-t-night', 'third-t-club', 'third-t-clay', 'third-t-rose', 'third-t-pure', 'third-t-sky'],
+    golf:   ['golf-t-green', 'golf-t-navy', 'golf-t-sand', 'golf-t-grey', 'golf-t-white', 'golf-t-sky'],
+    hockey: ['hockey-t-navy', 'hockey-t-black', 'hockey-t-rose', 'hockey-t-sky', 'hockey-t-white', 'hockey-t-clay']
+  };
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.addEventListener('load', () => {
+      // extra kleuren (kaartformaat, map img/card) pas laden als de pagina klaar is, zodat de landingspagina snel blijft
+      const boxes = Object.entries(SETS).map(([brand, files]) => {
+        const box = document.querySelector('.card.' + brand + ' .photo');
+        files.slice(1).forEach(f => {
+          const img = new Image();
+          img.src = 'img/card/' + f + '.jpg';
+          img.alt = '';
+          img.setAttribute('aria-hidden', 'true');
+          box.appendChild(img);
+        });
+        return box;
+      });
+      let step = 0;
+      setInterval(() => {
+        step++;
+        boxes.forEach(box => {
+          const imgs = box.querySelectorAll('img');
+          const next = imgs[step % imgs.length];
+          if (!next.complete || !next.naturalWidth) return; // nog niet geladen: deze ronde overslaan
+          imgs.forEach(i => i.classList.toggle('on', i === next));
+        });
+      }, 3000);
+    });
+  }
+</script>
 </body>
 </html>

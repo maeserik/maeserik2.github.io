@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="nl">
 <head>
 <meta charset="utf-8">
@@ -45,7 +45,8 @@
   .btn-block{width:100%;justify-content:center}
 
   /* ---------- Header ---------- */
-  header.top{position:sticky;top:0;z-index:50;background:rgba(10,12,15,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .topbars{position:sticky;top:0;z-index:60}
+  header.top{position:relative;z-index:50;background:rgba(10,12,15,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   .top .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
   .logo{display:flex;align-items:center;gap:10px}
   .logo-mark{width:34px;height:34px;border-radius:50%;background:var(--lime);display:grid;place-items:center;color:var(--lime-ink);font-size:14px;font-weight:800}
@@ -54,6 +55,7 @@
   nav.links a:hover{color:var(--lime)}
   .cart-btn{position:relative;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--lime);color:var(--lime-ink);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
   .cart-count{background:var(--lime-ink);color:var(--lime);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 6px}
+  @media (max-width:360px){ .cart-btn{font-size:0;gap:6px;padding:9px 12px} .cart-btn::before{content:"";width:17px;height:17px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8h14l-1.2 12H6.2z'/%3E%3Cpath d='M9 8V7a3 3 0 0 1 6 0v1'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8h14l-1.2 12H6.2z'/%3E%3Cpath d='M9 8V7a3 3 0 0 1 6 0v1'/%3E%3C/svg%3E") center/contain no-repeat} }
   @media (max-width:820px){ nav.links{display:none} }
 
   /* ---------- Hero ---------- */
@@ -117,9 +119,9 @@
   .pcard .name{font-family:Anton,Impact,sans-serif;font-size:22px;text-transform:uppercase;letter-spacing:.02em}
   .pcard .colorway{font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
   .pcard .bar{height:4px;width:40px;background:var(--c);border-radius:2px}
-  /* Collectie-foto's: handdoek aan het hek van de padel court */
-  .scene-wrap{position:relative;container-type:inline-size;border-radius:10px 10px 14px 14px;overflow:hidden;aspect-ratio:251/498;box-shadow:0 24px 50px rgba(0,0,0,.5);background:#0d0f12}
-  .hero-towel{position:relative;container-type:inline-size;width:min(300px,80%);aspect-ratio:251/498;border-radius:10px 10px 14px 14px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5);background:#0d0f12}
+  /* Collectie-foto's: volledige handdoek met magneet en carabiner (600 × 1100) */
+  .scene-wrap{position:relative;container-type:inline-size;border-radius:10px 10px 14px 14px;overflow:hidden;aspect-ratio:600/1100;box-shadow:0 24px 50px rgba(0,0,0,.5);background:#0d0f12}
+  .hero-towel{position:relative;container-type:inline-size;width:min(300px,80%);aspect-ratio:600/1100;border-radius:10px 10px 14px 14px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5);background:#0d0f12}
   .hero-towel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
   .hero-towel img.active{opacity:1}
   /* Zwarte stiksellabel op elke handdoek: leesbaar gemaakt */
@@ -160,7 +162,7 @@
   .msg{min-height:20px;font-size:13px;color:#ffb3a0;margin-top:10px}
   .preview{display:flex;gap:10px;margin:16px 0 4px;flex-wrap:wrap;min-height:44px}
   .preview img{width:52px;height:104px;object-fit:cover;border-radius:6px;box-shadow:0 8px 18px rgba(0,0,0,.45)}
-  @media (max-width:900px){ .shop-wrap{grid-template-columns:1fr} .summary{position:static} }
+  @media (max-width:960px){ .shop-wrap{grid-template-columns:1fr} .summary{position:static} }
   @media (max-width:560px){ .shop-wrap,.shop-wrap > *{min-width:0} .shop-wrap{grid-template-columns:minmax(0,1fr)} .chips{grid-template-columns:minmax(0,1fr)} }
 
   /* ---------- Padel & Tennis ---------- */
@@ -192,18 +194,18 @@
   .hang h2{font-size:clamp(56px,7vw,100px);margin:14px 0 18px}
   .hang .big{position:relative;height:460px;border-radius:26px;background:linear-gradient(180deg,#1b1e24,#0d0f12);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
   .hang .rail{position:absolute;top:0;left:0;right:0;height:26px;background:repeating-linear-gradient(90deg,#2a2f38 0 10px,#1f232a 10px 20px)}
-  .hang .towel-hung{position:relative;width:180px;margin-top:34px}
+  .hang .big .hung{position:absolute;left:0;right:0;top:12px;margin-inline:auto;width:290px;height:auto;transform-origin:48.75% 5.3%;animation:sway 5s ease-in-out infinite;filter:drop-shadow(0 22px 26px rgba(0,0,0,.55))}
   .hang ul{list-style:none;margin-top:28px;display:grid;gap:14px}
   .hang li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
   .hang li .ic{color:var(--lime);flex:none;margin-top:2px}
   .hang li b{display:block;font-size:15px}
   .hang li span{font-size:14px;color:var(--muted)}
-  @media (max-width:900px){ .hang{grid-template-columns:1fr} .hang .big{height:380px} }
+  @media (max-width:900px){ .hang{grid-template-columns:1fr} .hang .big{height:380px} .hang .big .hung{width:clamp(240px,76%,250px)} }
 
   /* ---------- Gift / packaging ---------- */
   .gift{background:var(--lime);color:var(--lime-ink);overflow:hidden;position:relative}
   .gift-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
-  .gift h2{font-size:clamp(56px,8vw,120px)}
+  .gift h2{font-size:clamp(52px,7.4vw,94px)}
   .gift p{font-size:18px;margin:18px 0 26px;max-width:460px;font-weight:500}
   .gift .eco{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
   .gift .eco span{display:flex;align-items:center;gap:8px}
@@ -222,10 +224,14 @@
   .g-tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 20px 18px;background:linear-gradient(transparent,rgba(0,0,0,.88))}
   .g-tile b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;text-transform:uppercase;letter-spacing:.02em}
   .g-tile small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);font-weight:700;margin-top:4px}
-  .g-ed .g-tile{aspect-ratio:3/4}
+  .g-ed .g-grid{max-width:960px;margin-inline:auto}
+  .g-ed .g-tile{aspect-ratio:auto;background:var(--card)}
+  .g-ed .g-tile img{height:auto;aspect-ratio:600/1100}
+  .g-ed .g-tile figcaption{position:static;padding:14px 18px 16px;background:none}
   .stack-banner{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;margin-bottom:56px}
-  .stack-banner img{width:min(340px,100%);border-radius:18px;aspect-ratio:1/1;object-fit:cover;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+  .stack-banner img{width:min(460px,100%);border-radius:18px;aspect-ratio:760/520;object-fit:cover;box-shadow:0 24px 50px rgba(0,0,0,.5)}
   @media (max-width:1000px){ .g-grid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:900px){ .stack-banner{grid-template-columns:1fr;gap:28px} .stack-banner img{width:min(560px,100%)} }
   @media (max-width:560px){ .g-grid{grid-template-columns:1fr} .stack-banner{grid-template-columns:1fr} }
 
   /* ---------- Footer ---------- */
@@ -298,7 +304,7 @@
   .dtile small{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--lime);font-weight:700;margin-top:5px}
   .dhero{flex:1}
   .dhero .dimg{flex:1;display:flex;align-items:center;justify-content:center;background:rgb(232,226,219)}
-  .dhero img{max-width:610px}
+  .dhero img{max-width:600px}
   .dspecs{flex:1;border-radius:18px;background:var(--card);border:1px solid var(--line);padding:22px 20px}
   .dspecs ul{list-style:none;margin-top:12px}
   .dspecs li{padding:11px 0;border-bottom:1px dashed var(--line)}
@@ -309,8 +315,8 @@
     .dgrid{grid-template-columns:1fr 1fr}
     .dcol:first-child{grid-column:1 / -1}
     .dhero img{max-width:440px}
-    /* Carabiner-foto is 232 px breed: niet oprekken, tegel gecentreerd op eigen breedte */
-    .dside{align-self:center;width:100%;max-width:234px}
+    /* Carabiner-foto is 238 px breed: niet oprekken, tegel gecentreerd op eigen breedte */
+    .dside{align-self:center;width:100%;max-width:240px}
   }
   @media (max-width:560px){ .dgrid{grid-template-columns:1fr} }
 
@@ -324,7 +330,7 @@
   .bb-pill:hover i{background:#0a0c0f;box-shadow:none}
   .bb-pill.on{background:var(--c);color:#0a0c0f}
   .bb-pill.on i{background:#0a0c0f;box-shadow:none}
-  @media (max-width:560px){ .bb-label{width:100%;text-align:center;margin:0 0 2px} .bb-pill{padding:8px 13px;font-size:11px} }
+  @media (max-width:560px){ .brandbar .wrap{padding:7px 0;gap:5px 6px} .bb-label{width:100%;text-align:center;margin:0;font-size:10px} .bb-pill{padding:6px 10px;font-size:11px;letter-spacing:.08em;gap:6px} } @media (max-width:380px){ .bb-pill i{display:none} .bb-pill{padding:6px 9px} }
 </style>
 </head>
 <body>
@@ -353,7 +359,8 @@
   </defs>
 </svg>
 
-<!-- ============ HEADER ============ -->
+<!-- ============ HEADER: merkenbalk + kopbalk blijven samen bovenaan staan ============ -->
+<div class="topbars">
 <nav class="brandbar" aria-label="Andere sporten">
   <div class="wrap">
     <span class="bb-label">Ook van The Third Set</span>
@@ -364,8 +371,10 @@
 </nav>
 <header class="top">
   <div class="wrap">
-    <a href="#top" class="logo" aria-label="The Third Set home">
-      <span class="logo-mark">▲</span>
+    <a href="index.html" class="logo" aria-label="Terug naar de merkenpagina">
+      <span class="logo-mark" aria-hidden="true"><!-- tennisbal, zoals op magneet en carabiner -->
+        <svg viewBox="0 0 34 34" width="34" height="34"><clipPath id="logoBall"><circle cx="17" cy="17" r="17"/></clipPath><path clip-path="url(#logoBall)" d="M8 1.8C14.4 9.2 14.4 24.8 8 32.2M26 1.8C19.6 9.2 19.6 24.8 26 32.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </span>
       <span class="logo-text">The Third Set</span>
     </a>
     <nav class="links" aria-label="Hoofdmenu">
@@ -380,6 +389,7 @@
     </button>
   </div>
 </header>
+</div>
 
 <main id="top">
 
@@ -404,12 +414,12 @@
     <div class="hero-visual" aria-hidden="true">
       <div class="hook"></div>
       <div class="sway hero-towel" id="heroTowel">
-        <img src="img/towel-night.jpg" alt="" class="active">
-        <img src="img/towel-club.jpg" alt="">
-        <img src="img/towel-clay.jpg" alt="">
-        <img src="img/towel-rose.jpg" alt="">
-        <img src="img/towel-pure.jpg" alt="">
-        <img src="img/towel-sky.jpg" alt="">
+        <img src="img/third-t-night.jpg" alt="" class="active">
+        <img src="img/third-t-club.jpg" alt="">
+        <img src="img/third-t-clay.jpg" alt="">
+        <img src="img/third-t-rose.jpg" alt="">
+        <img src="img/third-t-pure.jpg" alt="">
+        <img src="img/third-t-sky.jpg" alt="">
       </div>
       <div class="ball b1"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="url(#tbBody)"/><circle cx="50" cy="50" r="48" fill="#fff" filter="url(#tbFuzz)" opacity=".4"/><circle cx="50" cy="50" r="48" fill="url(#tbShade)"/><path d="M22 5 C42 30 42 70 22 95" fill="none" stroke="#fbfff0" stroke-width="3" stroke-linecap="round" opacity=".95"/><path d="M78 5 C58 30 58 70 78 95" fill="none" stroke="#fbfff0" stroke-width="3" stroke-linecap="round" opacity=".95"/><ellipse cx="34" cy="26" rx="11" ry="6" fill="#fff" opacity=".4" transform="rotate(-30 34 26)"/></svg></div>
       <div class="ball b2"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="url(#tbBody)"/><circle cx="50" cy="50" r="48" fill="#fff" filter="url(#tbFuzz)" opacity=".4"/><circle cx="50" cy="50" r="48" fill="url(#tbShade)"/><path d="M22 5 C42 30 42 70 22 95" fill="none" stroke="#fbfff0" stroke-width="3" stroke-linecap="round" opacity=".95"/><path d="M78 5 C58 30 58 70 78 95" fill="none" stroke="#fbfff0" stroke-width="3" stroke-linecap="round" opacity=".95"/><ellipse cx="34" cy="26" rx="11" ry="6" fill="#fff" opacity=".4" transform="rotate(-30 34 26)"/></svg></div>
@@ -433,10 +443,10 @@
         <span class="kicker">De collectie</span>
         <h2 class="display">Zes kleuren.<br>Eén game-changer.</h2>
       </div>
-      <p>Van de zwarte Night Match tot de frisse Sky. Elke kleur heeft dezelfde premium velours kwaliteit en het zelfde magnetische ophangsysteem.</p>
+      <p>Van de zwarte Night Match tot de frisse Sky. Elke kleur heeft dezelfde premium velours kwaliteit en hetzelfde magnetische ophangsysteem.</p>
     </div>
     <div class="stack-banner reveal">
-      <img src="img/photo-stack.jpg" alt="Alle zes kleuren opgestapeld" loading="lazy">
+      <img src="img/third-stack.jpg" alt="Alle zes kleuren in een waaier, elk met het tennisbal-icoon" loading="lazy">
       <div>
         <span class="kicker">Colour collection</span>
         <h3 class="display" style="font-size:clamp(44px,5vw,72px);margin:12px 0 14px">Same spirit.<br>Different vibes.</h3>
@@ -498,27 +508,27 @@
     <div class="dgrid">
       <div class="dcol">
         <figure class="dtile dhero reveal">
-          <div class="dimg"><img src="img/padel-hero.jpg" alt="The Third Set padel handdoek met magneet en carabiner" loading="lazy"></div>
+          <div class="dimg"><img src="img/third-detail-hero.jpg" alt="The Third Set padel- en tennishanddoek met magneet en carabiner" loading="lazy"></div>
           <figcaption><b>The Third Set</b><small>One more game. A part of the game.</small></figcaption>
         </figure>
       </div>
       <div class="dcol">
         <figure class="dtile reveal">
-          <div class="dimg"><img src="img/padel-magnet.jpg" alt="Magneet met padel-icoon" loading="lazy"></div>
+          <div class="dimg"><img src="img/third-detail-magnet.jpg" alt="Magneet met tennisbal-icoon" loading="lazy"></div>
           <figcaption><b>Magnetic system</b><small>Strong. Simple. Elegant.</small></figcaption>
         </figure>
         <figure class="dtile reveal">
-          <div class="dimg"><img src="img/padel-label.jpg" alt="Premium label The Third Set, a part of the game" loading="lazy"></div>
+          <div class="dimg"><img src="img/third-detail-label.jpg" alt="Premium label The Third Set, a part of the game" loading="lazy"></div>
           <figcaption><b>Premium label</b><small>Subtle. Distinctive. Built to last.</small></figcaption>
         </figure>
         <figure class="dtile reveal">
-          <div class="dimg"><img src="img/padel-soft.jpg" alt="Padel-icoon in zachte badstof" loading="lazy"></div>
+          <div class="dimg"><img src="img/third-detail-soft.jpg" alt="Tennisbal-icoon in zachte badstof" loading="lazy"></div>
           <figcaption><b>Soft &amp; absorbent</b><small>Premium cotton 450 g/m². Velour front, terry back.</small></figcaption>
         </figure>
       </div>
       <div class="dcol">
         <figure class="dtile dside reveal">
-          <div class="dimg"><img src="img/padel-carabiner.jpg" alt="Carabiner met padel-icoon voor je tas" loading="lazy"></div>
+          <div class="dimg"><img src="img/third-detail-carabiner.jpg" alt="Carabiner met tennisbal-icoon voor je tas" loading="lazy"></div>
           <figcaption><b>Carabiner for your bag</b><small>Practical. Robust. Always with you.</small></figcaption>
         </figure>
         <div class="dspecs reveal">
@@ -547,9 +557,9 @@
       <p>Elke kleur, dezelfde performance. Kies de edition die bij jouw spel past.</p>
     </div>
     <div class="g-grid">
-      <figure class="g-tile reveal"><img src="img/photo-rose.jpg" alt="Rose edition handdoek" loading="lazy"><figcaption><b>Rose edition</b><small>Bold on court. Beautiful off court.</small></figcaption></figure>
-      <figure class="g-tile reveal"><img src="img/photo-sky.jpg" alt="Sky edition handdoek" loading="lazy"><figcaption><b>Sky edition</b><small>Fresh look. Same performance.</small></figcaption></figure>
-      <figure class="g-tile reveal"><img src="img/photo-white.jpg" alt="Pure handdoek met padel-icoon" loading="lazy"><figcaption><b>For what matters</b><small>On the court. And beyond.</small></figcaption></figure>
+      <figure class="g-tile reveal"><img src="img/third-t-rose.jpg" alt="Rose edition handdoek" loading="lazy"><figcaption><b>Rose edition</b><small>Bold on court. Beautiful off court.</small></figcaption></figure>
+      <figure class="g-tile reveal"><img src="img/third-t-sky.jpg" alt="Sky edition handdoek" loading="lazy"><figcaption><b>Sky edition</b><small>Fresh look. Same performance.</small></figcaption></figure>
+      <figure class="g-tile reveal"><img src="img/third-t-pure.jpg" alt="Pure handdoek met tennisbal-icoon" loading="lazy"><figcaption><b>For what matters</b><small>On the court. And beyond.</small></figcaption></figure>
     </div>
   </div>
 </section>
@@ -614,7 +624,7 @@
       <div class="feat reveal">
         <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v8a6 6 0 0 0 12 0V3"/><path d="M6 3h4v8a2 2 0 0 0 4 0V3h4"/></svg></div>
         <h4>Krachtige magneet</h4>
-        <p>Hangt aan het hek van de padel court en blijft zitten.</p>
+        <p>Hangt aan het hek van de padel- of tennisbaan en blijft zitten.</p>
       </div>
       <div class="feat reveal">
         <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg></div>
@@ -640,7 +650,7 @@
       <ul>
         <li>
           <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v8a6 6 0 0 0 12 0V3"/></svg></span>
-          <div><b>Holds strong</b><span>Krachtige magneet voor de metalen kooi van de padel court.</span></div>
+          <div><b>Holds strong</b><span>Krachtige magneet voor het metalen hek van de padel- of tennisbaan.</span></div>
         </li>
         <li>
           <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></span>
@@ -653,8 +663,8 @@
       </ul>
     </div>
     <div class="big reveal">
-      <img src="img/photo-magnet.jpg" alt="Magnetisch ophangsysteem van The Third Set">
       <div class="rail"></div>
+      <img class="hung" src="img/third-hang.webp" alt="Clay handdoek die met de magneet aan het hek hangt" loading="lazy">
     </div>
   </div>
 </section>
@@ -664,7 +674,7 @@
   <div class="wrap gift-grid">
     <div class="reveal">
       <span class="kicker" style="color:var(--bg)">Verpakking &amp; cadeau</span>
-      <h2 class="display">Good players<br>play padel.<br>Great players<br>live it.</h2>
+      <h2 class="display">Good players<br>play the game.<br>Great players<br>live it.</h2>
       <p>Verpakt in kraft, zonder plastic. Perfect als cadeau voor de padelvriend, de tennisliefhebber of jezelf.</p>
       <div class="eco">
         <span>♻ Plastic-free packaging</span>
@@ -674,7 +684,7 @@
     </div>
     <div class="box reveal" aria-hidden="true">
       <div class="sleeve">The<br>Third<br>Set</div>
-      <div class="card-box"><b>Good players play padel.</b><small>Great players live it.</small></div>
+      <div class="card-box"><b>Good players play the game.</b><small>Great players live it.</small></div>
     </div>
   </div>
 </section>
@@ -686,7 +696,7 @@
   <div class="wrap foot">
     <div>
       <div class="big-logo">The Third Set<br><span>One more game.</span></div>
-      <small>Padel Goods · © 2026 The Third Set</small>
+      <small>Padel &amp; Tennis Goods · © 2026 The Third Set</small>
     </div>
     <nav aria-label="Footer">
       <a href="#collectie">Collectie</a>
@@ -718,7 +728,7 @@
 
 <script>
   /* ---------- Configuratie: pas prijzen en kleuren hier aan ---------- */
-  const PRICES = { single: 19.95, triple: 55.95, full: 105.95 };
+  const PRICES = { single: 24.95, triple: 64.95, full: 119.95 };
 
   const COLORS = [
     { id:'night', name:'Night Match', colorway:'Black / Light Grey', bg:'#16181d', fg:'#e9e9ea' },
@@ -749,7 +759,7 @@
   /* ---------- Collectie ---------- */
   function scene(c) {
     return `<div class="scene-wrap">
-      <img src="img/towel-${c.id}.jpg" alt="${c.name} handdoek" loading="lazy">
+      <img src="img/third-t-${c.id}.jpg" alt="${c.name} handdoek" loading="lazy">
     </div>`;
   }
 
@@ -806,7 +816,7 @@
     document.getElementById('chips').innerHTML = COLORS.map(c => {
       const on = picked.includes(c.id);
       return `<button class="chip" data-id="${c.id}" aria-pressed="${on}" ${mode === 'full' ? 'disabled' : ''}>
-        <img class="sw" src="img/towel-${c.id}.jpg" alt="">
+        <img class="sw" src="img/third-t-${c.id}.jpg" alt="">
 
         <span><span class="cn">${c.name}</span><br><span class="cc">${c.colorway}</span></span>
         <span class="tick">✓</span>
@@ -816,7 +826,7 @@
     const sel = orderedPicked();
     document.getElementById('preview').innerHTML = sel.map(id => {
       const c = byId(id);
-      return `<img src="img/towel-${id}.jpg" alt="${c.name}">`;
+      return `<img src="img/third-t-${id}.jpg" alt="${c.name}">`;
     }).join('');
 
     document.getElementById('sumLabel').textContent = m.label;
@@ -862,7 +872,7 @@
     }
     wrap.innerHTML = cart.map((l, i) => `
       <div class="line">
-        <div class="stack">${l.colors.map(id => `<img src="img/towel-${id}.jpg" alt="">`).join('')}</div>
+        <div class="stack">${l.colors.map(id => `<img src="img/third-t-${id}.jpg" alt="">`).join('')}</div>
         <div>
           <b>${MODES[l.mode].label}</b>
           <small>${l.colors.map(id => byId(id).name).join(', ')}</small>
@@ -940,6 +950,12 @@
     heroIdx = (heroIdx + 1) % heroImgs.length;
     heroImgs[heroIdx].classList.add('active');
   }, 3000);
+
+  /* Vaste balken bovenaan: ankers (Collectie, Shop, Specs ...) niet onder de balken laten verdwijnen */
+  const topbars = document.querySelector('.topbars');
+  const padTop = () => { document.documentElement.style.scrollPaddingTop = topbars.offsetHeight + 'px'; };
+  padTop();
+  if ('ResizeObserver' in window) new ResizeObserver(padTop).observe(topbars);
 
   /* ---------- Init ---------- */
   render();

@@ -1,6 +1,6 @@
 /* Bouwt de golf- en hockeysite uit één sjabloon. Het merk wordt bepaald door data-brand op <body>. */
 (function () {
-  const PRICES = { single: 19.95, triple: 55.95, full: 105.95 };
+  const PRICES = { single: 24.95, triple: 64.95, full: 119.95 };
 
   const BRANDS = {
     golf: {
@@ -261,13 +261,33 @@
     </div>
   </nav>`;
 
+  /* Logo: golfbal (veel fijne putjes) of hockeybal (grotere putjes), in de merkkleur.
+     Putjes worden naar de rand kleiner en platter, zodat de bal bol oogt. */
+  function logoBall(kind) {
+    const hockey = kind === 'hockey';
+    const step = hockey ? 8.2 : 5.4, base = hockey ? 2.5 : 1.35, R = hockey ? 15.2 : 15.8;
+    let dots = '';
+    for (let row = -4; row <= 4; row++) {
+      for (let col = -4; col <= 4; col++) {
+        const x = 17 + (col + (row % 2 ? 0.5 : 0)) * step, y = 17 + row * step * 0.866;
+        const d = Math.hypot(x - 17, y - 17);
+        if (d > R) continue;
+        const k = Math.sqrt(Math.max(0.05, 1 - (d / 17.5) ** 2));
+        const ang = (Math.atan2(y - 17, x - 17) * 180 / Math.PI).toFixed(1);
+        dots += `<ellipse cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" rx="${(base * k).toFixed(2)}" ry="${(base * (0.55 + 0.45 * k)).toFixed(2)}" transform="rotate(${ang} ${x.toFixed(2)} ${y.toFixed(2)})"/>`;
+      }
+    }
+    return `<svg viewBox="0 0 34 34" width="34" height="34"><clipPath id="logoBallClip"><circle cx="17" cy="17" r="16.4"/></clipPath><g clip-path="url(#logoBallClip)" fill="currentColor" opacity=".5">${dots}</g></svg>`;
+  }
+
   const app = document.getElementById('app');
   app.innerHTML = `
+  <div class="topbars">
   ${brandBarHtml(document.body.dataset.brand)}
   <header class="top">
     <div class="wrap">
       <a href="index.html" class="logo" aria-label="Terug naar de merkenpagina">
-        <span class="logo-mark">▲</span><span class="logo-text">${B.name}</span>
+        <span class="logo-mark" aria-hidden="true">${logoBall(document.body.dataset.brand)}</span><span class="logo-text">${B.name}</span>
       </a>
       <nav class="links" aria-label="Hoofdmenu">
         <a href="#collectie">Collectie</a>
@@ -279,6 +299,7 @@
       <button class="cart-btn" id="cartBtn" aria-label="Open winkelwagen">Winkelwagen <span class="cart-count" id="cartCount">0</span></button>
     </div>
   </header>
+  </div>
 
   <main>
     <section class="hero" style="padding-top:70px">
@@ -616,6 +637,12 @@
     entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
   }, { threshold: 0.12 }) : null;
   document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+  /* Vaste balken bovenaan: ankers (Collectie, Shop, Specs ...) niet onder de balken laten verdwijnen */
+  const topbars = document.querySelector('.topbars');
+  const padTop = () => { document.documentElement.style.scrollPaddingTop = topbars.offsetHeight + 'px'; };
+  padTop();
+  if ('ResizeObserver' in window) new ResizeObserver(padTop).observe(topbars);
 
   render();
   renderCart();
