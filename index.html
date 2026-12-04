@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Third Set | Handdoeken voor de sport</title>
+<meta name="description" content="Premium handdoeken voor padel, tennis, golf en hockey. 450 g/m² katoen en een magnetisch ophangsysteem. A part of the game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#0a0c0f; --bg2:#12151a; --card:#161a20; --ink:#f4f5f7; --muted:#9aa3b2; --line:#262b33; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;min-height:100vh}
+  a{color:inherit;text-decoration:none}
+  .display{font-family:Anton,Impact,'Arial Narrow',sans-serif;text-transform:uppercase;line-height:.92;font-weight:400}
+  .wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+  header{padding:26px 0}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .logo{font-family:Anton,Impact,sans-serif;font-size:22px;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+  .logo-mark{width:34px;height:34px;border-radius:50%;background:#d4ff3a;color:#0a0c0f;display:grid;place-items:center;font-size:14px;font-weight:800}
+  .tag{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .hero{position:relative;padding:60px 0 50px;overflow:hidden;background:
+    radial-gradient(900px 500px at 85% 0%,rgba(212,255,58,.12),transparent 60%),
+    radial-gradient(700px 500px at 0% 100%,rgba(200,81,43,.14),transparent 60%),var(--bg)}
+  .hero h1{font-size:clamp(72px,12vw,170px);margin:14px 0 18px}
+  .hero h1 .outline{color:transparent;-webkit-text-stroke:2px #d4ff3a}
+  .hero p{font-size:18px;color:#c9ced8;max-width:620px}
+  .brands{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:40px 0 100px}
+  .card{position:relative;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .25s,border-color .25s;min-height:560px}
+  .card:hover{transform:translateY(-8px);border-color:#3a4150}
+  /* Hele handdoek tonen op de beige achtergrond van de productfoto, niet bijsnijden */
+  .card .photo{position:relative;height:420px;overflow:hidden;background:var(--pbg,#e8e2db)}
+  .card .photo img{width:100%;height:100%;object-fit:contain;padding:22px 0;transition:transform .6s ease}
+  .card:hover .photo img{transform:scale(1.05)}
+  .card .body{padding:26px 26px 30px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .card .kicker{font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+  .card h2{font-size:clamp(48px,5vw,72px)}
+  .card p{color:var(--muted);font-size:15px}
+  .card .go{margin-top:auto;display:inline-flex;align-items:center;gap:10px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:13px}
+  .padel .kicker,.padel .go{color:#d4ff3a}
+  .golf .kicker,.golf .go{color:#d9c48a}
+  .hockey .kicker,.hockey .go{color:#8fc3ff}
+  .padel .go{color:#d4ff3a}
+  footer{border-top:1px solid var(--line);padding:30px 0 40px;background:var(--bg2)}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  @media (max-width:960px){ .brands{grid-template-columns:1fr} .card{min-height:0} }
+  @media (max-width:560px){ .wrap{width:calc(100% - 32px)} .card .photo{height:380px} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="index.html" class="logo"><span class="logo-mark">▲</span>The Third Set</a>
+    <span class="tag">One more game · A part of the game</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="tag">Premium sporthanddoeken</span>
+    <h1 class="display">A part of<br><span class="outline">the game.</span></h1>
+    <p>Eén merk, drie sporten. Kies je baan en ontdek de handdoek die bij je spel past: 450 g/m² katoen, een magnetisch ophangsysteem en zes kleuren per collectie.</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="brands">
+    <a href="padel.html" class="card padel">
+      <div class="photo" style="--pbg:rgb(232,226,219)"><img src="img/padel-hero.jpg" alt="The Third Set padelhanddoek met magneet en carabiner"></div>
+      <div class="body">
+        <span class="kicker">Padel &amp; Tennis</span>
+        <h2 class="display">One more game.</h2>
+        <p>Compact voor je padeltas, magnetisch aan het hek van de court. Voor spelers die weten dat het nooit echt eindigt.</p>
+        <span class="go">Naar de padel-site →</span>
+      </div>
+    </a>
+    <a href="golf.html" class="card golf">
+      <div class="photo" style="--pbg:rgb(233,228,222)"><img src="img/golf-detail-hero.jpg" alt="The 19th Hole golfhanddoek met magneet en carabiner"></div>
+      <div class="body">
+        <span class="kicker">The 19th Hole · Golf</span>
+        <h2 class="display">Great rounds.</h2>
+        <p>Van de eerste slag tot de 19e hole. Een handdoek die aan je golftas hangt, met de stijl van de clubhouse.</p>
+        <span class="go">Naar de golf-site →</span>
+      </div>
+    </a>
+    <a href="hockey.html" class="card hockey">
+      <div class="photo" style="--pbg:rgb(237,228,223)"><img src="img/hockey-detail-hero.jpg" alt="The Fifth Quarter hockeyhanddoek met magneet en carabiner"></div>
+      <div class="body">
+        <span class="kicker">The Fifth Quarter · Hockey</span>
+        <h2 class="display">Same game.</h2>
+        <p>Van de warming-up tot de nabespreking. Magnetisch aan het hek van de club, en klaar voor het volgende kwart.</p>
+        <span class="go">Naar de hockey-site →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 The Third Set · Padel Goods · Golf Goods · Hockey Goods</span>
+    <span>One more game. A part of the game.</span>
+  </div>
+</footer>
+</body>
+</html>
