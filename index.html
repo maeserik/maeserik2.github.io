@@ -9,29 +9,46 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{ --bg:#0a0c0f; --bg2:#12151a; --card:#161a20; --ink:#f4f5f7; --muted:#9aa3b2; --line:#262b33; }
+  :root{ --bg:#0a0c0f; --bg2:#12151a; --card:#161a20; --ink:#f4f5f7; --muted:#9aa3b2; --line:#262b33;
+    /* hoogte van de hero op computer: ongeveer de helft van het scherm, zodat de handdoeken van de drie merkkaarten er direct onder in beeld staan */
+    --hh:clamp(310px,min(52svh,125vw - 670px),620px); }
   *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
   body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;min-height:100vh}
   a{color:inherit;text-decoration:none}
   .display{font-family:Anton,Impact,'Arial Narrow',sans-serif;text-transform:uppercase;line-height:.92;font-weight:400}
   .wrap{width:min(1200px,100% - 32px);margin-inline:auto}
-  header{padding:26px 0}
+  /* Logo ligt over de foto */
+  header{position:absolute;top:0;left:0;right:0;z-index:5;padding:22px 0}
+  header .logo{text-shadow:0 1px 12px rgba(0,0,0,.45)}
   header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
   .logo{font-family:Anton,Impact,sans-serif;font-size:22px;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
   .logo-mark{width:34px;height:34px;border-radius:50%;background:#d4ff3a;color:#0a0c0f;display:grid;place-items:center;font-size:14px;font-weight:800}
   .tag{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-  .hero{position:relative;padding:60px 0 50px;overflow:hidden;background:
-    radial-gradient(900px 500px at 85% 0%,rgba(212,255,58,.12),transparent 60%),
-    radial-gradient(700px 500px at 0% 100%,rgba(200,81,43,.14),transparent 60%),var(--bg)}
-  .hero h1{font-size:clamp(72px,12vw,170px);margin:14px 0 18px}
+  /* Hero: de sfeerfoto staat rechts en is altijd helemaal zichtbaar (magneet en handdoek vallen nooit weg).
+     Links loopt de foto over in het zwart, daar staat de tekst. */
+  .hero{position:relative;min-height:var(--hh);display:flex;align-items:center;overflow:hidden;background:var(--bg);isolation:isolate}
+  .hero-media{position:absolute;inset:0;z-index:-1;overflow:hidden}
+  .hero-media img{position:absolute;top:0;right:0;display:block;height:100%;width:auto;max-width:none;transform-origin:60% 40%;animation:heroZoom 24s ease-in-out infinite alternate;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.28) 22%,rgba(0,0,0,.66) 36%,#000 48%);
+            mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.28) 22%,rgba(0,0,0,.66) 36%,#000 48%)}
+  .hero-media::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,var(--bg) 0%,rgba(10,12,15,0) 12%)}
+  @keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+  .hero-copy{padding:82px 0 24px}
+  .hero-copy .tag{color:#d4ff3a}
+  .hero h1{font-size:clamp(48px,min(7vw,11svh),118px);margin:12px 0 14px}
   .hero h1 .outline{color:transparent;-webkit-text-stroke:2px #d4ff3a}
-  .hero p{font-size:18px;color:#c9ced8;max-width:620px}
-  .brands{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:40px 0 100px}
+  /* tekst blijft links van de handdoek: hooguit tot ruim een derde van de foto */
+  .hero p{font-size:16px;color:#d5d9e0;max-width:min(640px,calc(100vw - 15px - var(--hh) * .96 - max(16px,(100vw - 1200px) / 2)));text-shadow:0 1px 12px rgba(10,12,15,.7)}
+  /* knop alleen op tablet en mobiel; op een computer staan de merkkaarten al direct onder de foto */
+  .hero-cta{display:none;align-items:center;gap:10px;margin-top:22px;padding:15px 26px;border-radius:999px;background:#d4ff3a;color:#0a0c0f;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 10px 30px rgba(212,255,58,.25);transition:transform .15s,box-shadow .2s}
+  .hero-cta:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(212,255,58,.4)}
+  .brands{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:24px 0 100px}
   .card{position:relative;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .25s,border-color .25s;min-height:560px}
   .card:hover{transform:translateY(-8px);border-color:#3a4150}
   /* Hele handdoek tonen op de beige achtergrond van de productfoto, niet bijsnijden. Alle kleuren liggen op elkaar en wisselen met een zachte overgang. */
-  .card .photo{position:relative;height:420px;overflow:hidden;background:var(--pbg,#e8e2db)}
-  .card .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:22px 0;opacity:0;transition:opacity .8s ease,transform .6s ease}
+  .card .photo{position:relative;height:clamp(220px,calc(100svh - var(--hh) - 84px),420px);overflow:hidden;background:var(--pbg,#e8e2db)}
+  .card .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:16px 0;opacity:0;transition:opacity .8s ease,transform .6s ease}
   .card .photo img.on{opacity:1}
   .card:hover .photo img{transform:scale(1.05)}
   .card .body{padding:26px 26px 30px;display:flex;flex-direction:column;gap:12px;flex:1}
@@ -45,27 +62,47 @@
   .padel .go{color:#d4ff3a}
   footer{border-top:1px solid var(--line);padding:30px 0 40px;background:var(--bg2)}
   footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
-  @media (max-width:960px){ .brands{grid-template-columns:1fr} .card{min-height:0} }
-  @media (max-width:560px){ .wrap{width:calc(100% - 32px)} .card .photo{height:380px} }
+  /* Tablet en mobiel: foto als brede band bovenaan, tekst eronder, kaarten onder elkaar */
+  @media (max-width:960px){
+    .hero{display:block;min-height:0}
+    .hero-media{position:relative;inset:auto;height:clamp(300px,56vw,60svh)}
+    .hero-media img{left:0;width:100%;object-fit:cover;object-position:66% 19%;transform-origin:60% 30%;-webkit-mask-image:none;mask-image:none}
+    .hero-media::after{background:linear-gradient(180deg,rgba(10,12,15,.55) 0%,rgba(10,12,15,0) 18%),linear-gradient(0deg,var(--bg) 0%,rgba(10,12,15,0) 14%)}
+    .hero-copy{position:relative;margin-top:-24px;padding:0 0 26px}
+    .hero h1{font-size:clamp(52px,8vw,76px)}
+    .hero p{max-width:560px}
+    .hero-cta{display:inline-flex}
+    .brands{grid-template-columns:1fr;padding-top:28px}
+    .card{min-height:0}
+    .card .photo{height:420px}
+  }
+  @media (max-width:560px){
+    .wrap{width:calc(100% - 32px)} .card .photo{height:380px}
+    header{position:relative;padding:18px 0}
+    .hero-media{height:clamp(300px,92vw,56svh)}
+    .hero-media::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(10,12,15,0) 14%)}
+  }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .hero-media img{animation:none} }
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
     <a href="index.html" class="logo"><span class="logo-mark">▲</span>The Third Set</a>
-    <span class="tag">One more game · A part of the game</span>
   </div>
 </header>
 
 <section class="hero">
-  <div class="wrap">
+  <div class="hero-media"><img src="img/hero-court.jpg" alt="Zwarte The Third Set handdoek hangt met de magneet aan een paal naast de padelbaan" width="1536" height="1024" fetchpriority="high"></div>
+  <div class="wrap hero-copy">
     <span class="tag">Premium sporthanddoeken</span>
     <h1 class="display">A part of<br><span class="outline">the game.</span></h1>
     <p>Eén merk, drie sporten. Kies je baan en ontdek de handdoek die bij je spel past: 450 g/m² katoen, een magnetisch ophangsysteem en zes kleuren per collectie.</p>
+    <a href="#merken" class="hero-cta">Kies je sport ↓</a>
   </div>
 </section>
 
-<section class="wrap">
+<section class="wrap" id="merken">
   <div class="brands">
     <a href="padel.html" class="card padel">
       <div class="photo" style="--pbg:rgb(232,226,219)"><img class="on" src="img/card/third-t-night.jpg" alt="The Third Set padel- en tennishanddoek met magneet en carabiner"></div>
