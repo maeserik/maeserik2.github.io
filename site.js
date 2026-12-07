@@ -1,31 +1,30 @@
 /* Bouwt de golf- en hockeysite uit één sjabloon. Het merk wordt bepaald door data-brand op <body>. */
 (function () {
-  const PRICES = { single: 24.95, triple: 64.95, full: 119.95 };
+  const PRICES = { single: 24.95, duo: 45.95, full: 80 };   // single = 1 handdoek, duo = 2-pack, full = 4-pack
 
   const BRANDS = {
     golf: {
-      name: 'The 19th Hole', sport: 'Golf', home: 'Golf goods',
+      name: 'The 19th Hole', sport: 'Golf', home: 'Golf goods', kicker: 'Premium golfhanddoeken',
       accent: '#d9c48a', accentInk: '#0a0c0f',
       label: ['THE 19TH HOLE', 'A PART OF THE GAME'],
       h1: ['A part of', 'the game.'],
       lead: 'Premium handdoeken voor op de green en in de clubhouse. 40 × 60 cm, 450 g/m² katoen en een magnetisch ophangsysteem dat aan elke golftas blijft hangen.',
-      stats: [['450', 'g/m² katoen'], ['40×60', 'centimeter'], ['6', 'kleuren']],
-      heroImg: 'golf-hero',
+      stats: [['450', 'g/m² katoen'], ['40×60', 'centimeter'], ['4', 'kleuren']],
+      // hoofdfoto bovenaan de pagina: de handdoek in het echt
+      heroPhoto: { src: 'img/golf-main.webp', w: 640, h: 1241, pos: '50% 56%', alt: 'Zwarte The 19th Hole golfhanddoek hangt met de magneet aan een golftas vol clubs' },
       towelAR: '600 / 1088', // verhouding van de handdoekfoto's (golf-t-*)
       marquee: ['A part of the game', 'Golf', '450 g/m²', '100% katoen', 'Magnetisch'],
       colors: [
-        { id: 'green', name: 'Club Green', sub: 'Classic & Timeless', bg: '#1f3b2c', fg: '#e8e3d2', img: 'golf-t-green' },
-        { id: 'navy',  name: 'Deep Navy',  sub: 'Sporty & Elegant',   bg: '#1b2b4a', fg: '#f2f0ea', img: 'golf-t-navy' },
-        { id: 'sand',  name: 'Sand',       sub: 'Natural & Refined',  bg: '#d8c7a2', fg: '#2a2620', img: 'golf-t-sand' },
-        { id: 'grey',  name: 'Stone Grey', sub: 'Modern & Versatile', bg: '#8f9399', fg: '#17191c', img: 'golf-t-grey' },
-        { id: 'white', name: 'Pure White', sub: 'Clean & Stylish',    bg: '#efeeea', fg: '#17191c', img: 'golf-t-white' },
-        { id: 'sky',   name: 'Sky',        sub: 'Fresh & Distinctive', bg: '#9cc3e6', fg: '#0f1d2e', img: 'golf-t-sky' },
+        { id: 'black', name: 'Night Match', sub: 'Bold & Modern',       bg: '#16181d', fg: '#e9e9ea', img: 'golf-t-black' },
+        { id: 'rose',  name: 'Rose',        sub: 'Stylish & Energetic', bg: '#e88aa0', fg: '#4a1424', img: 'golf-t-rose' },
+        { id: 'sky',   name: 'Sky',         sub: 'Fresh & Distinctive', bg: '#9cc3e6', fg: '#0f1d2e', img: 'golf-t-sky' },
+        { id: 'white', name: 'White',       sub: 'Clean & Stylish',     bg: '#efeeea', fg: '#17191c', img: 'golf-t-white' },
       ],
-      collectionTitle: ['Zes kleuren.', 'Eén ronde.'],
-      collectionText: 'Van Club Green tot Sky: elke kleur heeft dezelfde premium velours kwaliteit en hetzelfde magnetische ophangsysteem.',
+      collectionTitle: ['Vier kleuren.', 'Eén ronde.'],
+      collectionText: 'Van Night Match tot White: elke kleur heeft dezelfde premium velours kwaliteit en hetzelfde magnetische ophangsysteem.',
       banner: { img: 'golf-pack', kicker: 'Verpakking & cadeau', title: ['Good rounds.', 'Better company.'], text: 'Plastic-free verpakt. Het perfecte cadeau voor de clubkampioen, de nieuwe golfer of jezelf.' },
       sportCards: [
-        { cls: 'a', style: '--sa:#1f3b2c;--sb:#2d5a42', kicker: 'Golf', title: ['Great rounds', "don't end"], text: 'Van de eerste slag tot de 19e hole. Van Club Green tot Sky: jouw handdoek is er klaar voor, op de green en daarna.' },
+        { cls: 'a', style: '--sa:#1f3b2c;--sb:#2d5a42', kicker: 'Golf', title: ['Great rounds', "don't end"], text: 'Van de eerste slag tot de 19e hole. Van Night Match tot White: jouw handdoek is er klaar voor, op de green en daarna.' },
         { cls: 'b', style: '--sc:#7a6a3a;--sb:#a08c52', kicker: 'Clubhouse', title: ['Good rounds.', 'Better company.'], text: 'Na de ronde is er altijd ruimte voor een borrel. Compact, absorberend en klaar voor de volgende ronde.' },
       ],
       features: [
@@ -77,35 +76,33 @@
         ],
       },
       editions: {
-        kicker: 'Editions', title: ['Sand.', 'Grey. Sky.'], text: 'Elke kleur, dezelfde performance. Kies de edition die bij jouw spel past.',
+        kicker: 'Editions', title: ['Rose. Sky.', 'White.'], text: 'Elke kleur, dezelfde performance. Kies de edition die bij jouw spel past.',
         tiles: [
-          ['golf-t-sand', 'Sand edition', 'Natural & refined'],
-          ['golf-t-grey', 'Stone grey edition', 'Modern & versatile'],
+          ['golf-t-rose', 'Rose edition', 'Stylish & energetic'],
           ['golf-t-sky', 'Sky edition', 'Fresh & distinctive'],
+          ['golf-t-white', 'White edition', 'Clean & stylish'],
         ],
       },
     },
 
     hockey: {
-      name: 'The Fifth Quarter', sport: 'Hockey', home: 'Hockey goods',
+      name: 'The Fifth Quarter', sport: 'Hockey', home: 'Hockey goods', kicker: 'Premium hockeyhanddoeken',
       accent: '#8fc3ff', accentInk: '#0a0c0f',
       label: ['THE FIFTH QUARTER', 'A PART OF THE GAME'],
       h1: ['A part of', 'the game.'],
       lead: 'Premium handdoeken voor de hockeyclub. 40 × 60 cm, 450 g/m² katoen en een magnetisch ophangsysteem dat aan elke hockeytas blijft hangen.',
-      stats: [['450', 'g/m² katoen'], ['40×60', 'centimeter'], ['6', 'kleuren']],
-      heroImg: 'hockey-hero',
+      stats: [['450', 'g/m² katoen'], ['40×60', 'centimeter'], ['4', 'kleuren']],
+      heroPhoto: { src: 'img/hockey-main.webp', w: 769, h: 1235, pos: '42% 50%', alt: 'Zwarte The Fifth Quarter hockeyhanddoek hangt met de magneet aan een hockeytas, met een stick ernaast' },
       towelAR: '600 / 1058', // verhouding van de handdoekfoto's (hockey-t-*)
       marquee: ['A part of the game', 'Hockey', '450 g/m²', '100% katoen', 'Magnetisch'],
       colors: [
-        { id: 'navy',  name: 'Club Navy',   sub: 'Classic & Timeless',  bg: '#17264a', fg: '#f2f0ea', img: 'hockey-t-navy' },
         { id: 'black', name: 'Night Match', sub: 'Bold & Modern',       bg: '#16181d', fg: '#e9e9ea', img: 'hockey-t-black' },
         { id: 'rose',  name: 'Rose',        sub: 'Stylish & Energetic', bg: '#e6a0b4', fg: '#4a1424', img: 'hockey-t-rose' },
         { id: 'sky',   name: 'Sky',         sub: 'Fresh & Modern',      bg: '#9cc6ec', fg: '#0f1d2e', img: 'hockey-t-sky' },
         { id: 'white', name: 'White',       sub: 'Clean & Refined',     bg: '#efeeea', fg: '#17191c', img: 'hockey-t-white' },
-        { id: 'clay',  name: 'Clay',        sub: 'Warm & Distinctive',  bg: '#b4532f', fg: '#f6e6cf', img: 'hockey-t-clay' },
       ],
-      collectionTitle: ['Zes kleuren.', 'Één team.'],
-      collectionText: 'Van Club Navy tot Clay: dezelfde premium velours kwaliteit en hetzelfde magnetische ophangsysteem, voor elke wedstrijd.',
+      collectionTitle: ['Vier kleuren.', 'Één team.'],
+      collectionText: 'Van Night Match tot White: dezelfde premium velours kwaliteit en hetzelfde magnetische ophangsysteem, voor elke wedstrijd.',
       banner: { img: 'hockey-pack', kicker: 'Verpakking & cadeau', title: ['Different quarters.', 'Same passion.'], text: 'Plastic-free verpakt. Het perfecte cadeau voor de hockeyer, de coach of het hele team.' },
       sportCards: [
         { cls: 'a', style: '--sa:#17264a;--sb:#2d4680', kicker: 'Hockey', title: ['Same game.', 'More stories.'], text: 'Van de warming-up tot de laatste minuut. Compact, absorberend en magnetisch aan het hek van de club.' },
@@ -174,44 +171,14 @@
   if (B.towelAR) document.body.style.setProperty('--tar', B.towelAR);
   const COLORS = B.colors;
   const MODES = {
-    single: { label: 'Losse handdoek', min: 1, max: 1, price: PRICES.single, note: 'Kies 1 kleur voor je handdoek.' },
-    triple: { label: '3-pack', min: 3, max: 3, price: PRICES.triple, note: 'Kies 3 kleuren. Mix en match naar wens.' },
-    full:   { label: 'Full set', min: 6, max: 6, price: PRICES.full, note: 'Alle 6 kleuren, één van elk.' },
+    single: { label: 'Losse handdoek', size: 1, price: PRICES.single, note: 'Kies 1 kleur voor je handdoek.' },
+    duo:    { label: '2-pack', size: 2, price: PRICES.duo, note: 'Kies 2 handdoeken: twee keer dezelfde kleur of twee verschillende.' },
+    full:   { label: '4-pack', size: 4, price: PRICES.full, note: 'Kies 4 handdoeken: één van elke kleur, vier dezelfde of een eigen mix.' },
   };
   const byId = id => COLORS.find(c => c.id === id);
   const euro = n => n.toLocaleString('nl-NL', { style: 'currency', currency: 'EUR' });
   const img = name => `img/${name}.jpg`;
   const br = arr => arr.join('<br>');
-
-  // Golfbal: witte bol met zeshoekig dimple-patroon dat langzaam draait, plus bolle belichting
-  const golfBall = cls => {
-    const id = 'gb' + cls;
-    return `
-          <svg class="golfball ${cls}" viewBox="0 0 100 100" aria-hidden="true">
-            <defs>
-              <radialGradient id="${id}Base" cx="36%" cy="30%" r="78%">
-                <stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f2f2ef"/>
-                <stop offset=".8" stop-color="#cfd0cb"/><stop offset="1" stop-color="#8c8d88"/>
-              </radialGradient>
-              <radialGradient id="${id}Dim" cx="38%" cy="34%" r="70%">
-                <stop offset="0" stop-color="#000" stop-opacity=".27"/><stop offset=".65" stop-color="#000" stop-opacity=".09"/>
-                <stop offset="1" stop-color="#fff" stop-opacity=".55"/>
-              </radialGradient>
-              <pattern id="${id}Pat" width="7.6" height="13.16" patternUnits="userSpaceOnUse">
-                <circle cx="3.8" cy="0" r="2.35" fill="url(#${id}Dim)"/><circle cx="0" cy="6.58" r="2.35" fill="url(#${id}Dim)"/>
-                <circle cx="7.6" cy="6.58" r="2.35" fill="url(#${id}Dim)"/><circle cx="3.8" cy="13.16" r="2.35" fill="url(#${id}Dim)"/>
-              </pattern>
-              <radialGradient id="${id}Shade" cx="36%" cy="28%" r="74%">
-                <stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/>
-                <stop offset=".72" stop-color="#000" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".42"/>
-              </radialGradient>
-              <clipPath id="${id}Clip"><circle cx="50" cy="50" r="48"/></clipPath>
-            </defs>
-            <circle cx="50" cy="50" r="48" fill="url(#${id}Base)"/>
-            <g clip-path="url(#${id}Clip)"><rect class="gb-dimples" x="-25" y="-25" width="150" height="150" fill="url(#${id}Pat)"/></g>
-            <circle cx="50" cy="50" r="48" fill="url(#${id}Shade)"/>
-          </svg>`;
-  };
 
   // Detailgalerij: elke foto op zijn eigen verhouding, niet bijgesneden of vergroot
   const dtile = ([f, t, s, a], cls = '', style = '') => `
@@ -305,7 +272,7 @@
     <section class="hero" style="padding-top:70px">
       <div class="wrap hero-grid">
         <div>
-          <span class="kicker">${B.home}</span>
+          <span class="kicker">${B.kicker}</span>
           <h1 class="display">${br(B.h1)}</h1>
           <p class="lead">${B.lead}</p>
           <div class="hero-cta">
@@ -314,13 +281,8 @@
           </div>
           <div class="stats">${B.stats.map(([n, l]) => `<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('')}</div>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-          <div class="sway hero-towel" id="heroTowel">
-            ${COLORS.map((c, i) => `<img src="${img(c.img)}" alt="" class="${i === 0 ? 'active' : ''}">`).join('')}
-          </div>
-          ${document.body.dataset.brand === 'golf'
-            ? golfBall('b1') + golfBall('b2')
-            : '<div class="ball-accent b1"></div><div class="ball-accent b2"></div>'}
+        <div class="hero-visual">
+          <figure class="hero-photo"><img src="${B.heroPhoto.src}" alt="${B.heroPhoto.alt}" width="${B.heroPhoto.w}" height="${B.heroPhoto.h}" style="object-position:${B.heroPhoto.pos}" fetchpriority="high"></figure>
         </div>
       </div>
     </section>
@@ -343,7 +305,7 @@
             <p style="color:var(--muted);max-width:460px">${B.banner.text}</p>
           </div>
         </div>
-        <div class="grid-6">
+        <div class="grid-4">
           ${COLORS.map(c => `
             <div class="pcard reveal">
               <div class="photo"><img src="${img(c.img)}" alt="${c.name} handdoek" loading="lazy"></div>
@@ -359,14 +321,14 @@
       <div class="wrap">
         <div class="sec-head reveal">
           <div><span class="kicker">Shop</span><h2 class="display">Kies je set</h2></div>
-          <p>Koop een losse handdoek, een 3-pack of de volledige set met alle zes kleuren.</p>
+          <p>Koop een losse handdoek, een 2-pack of een 4-pack. Jij kiest de kleuren: allemaal verschillend, allemaal dezelfde of een mix.</p>
         </div>
         <div class="shop-wrap">
           <div class="panel">
             <div class="tabs" role="tablist" aria-label="Verkoopvorm">
               <button class="tab" role="tab" data-mode="single" aria-selected="true">1 handdoek</button>
-              <button class="tab" role="tab" data-mode="triple" aria-selected="false">3-pack</button>
-              <button class="tab" role="tab" data-mode="full" aria-selected="false">Full set</button>
+              <button class="tab" role="tab" data-mode="duo" aria-selected="false">2-pack</button>
+              <button class="tab" role="tab" data-mode="full" aria-selected="false">4-pack</button>
             </div>
             <p class="shop-note" id="shopNote"></p>
             <div class="chips" id="chips"></div>
@@ -500,64 +462,93 @@
   document.documentElement.style.setProperty('--accent-ink', B.accentInk);
   document.title = `${B.name} | ${B.sport} handdoeken`;
 
-  /* Hero: wissel elke 3 seconden van kleur */
-  const heroImgs = [...document.querySelectorAll('#heroTowel img')];
-  let heroIdx = 0;
-  setInterval(() => {
-    heroImgs[heroIdx].classList.remove('active');
-    heroIdx = (heroIdx + 1) % heroImgs.length;
-    heroImgs[heroIdx].classList.add('active');
-  }, 3000);
-
   /* Shop */
+  // picked: één id per handdoek; in de 2-pack en 4-pack mag dezelfde kleur meerdere keren voorkomen
   let mode = 'single';
-  let picked = ['' + COLORS[0].id];
+  let picked = [COLORS[0].id];
   let cart = [];
 
   function setMode(m) {
     mode = m;
     if (m === 'single') picked = [picked[0] || COLORS[0].id];
-    if (m === 'triple') picked = [COLORS[0].id, COLORS[2].id, COLORS[3].id];
-    if (m === 'full') picked = COLORS.map(c => c.id);
+    if (m === 'duo') picked = [COLORS[0].id, COLORS[2].id];
+    // standaard één van elke kleur; met − en + kies je zelf, ook vier dezelfde
+    if (m === 'full') picked = Array.from({ length: MODES.full.size }, (_, i) => COLORS[i % COLORS.length].id);
     document.getElementById('shopMsg').textContent = '';
     render();
   }
-  function toggleColor(id) {
+  const countOf = id => picked.filter(x => x === id).length;
+  // d = +1 of -1; bij een losse handdoek vervangt een klik de kleur
+  function pick(id, d) {
+    const m = MODES[mode];
     const msg = document.getElementById('shopMsg');
-    if (mode === 'full') return;
     if (mode === 'single') picked = [id];
-    else if (mode === 'triple') {
-      if (picked.includes(id)) picked = picked.filter(x => x !== id);
-      else if (picked.length < 3) picked = [...picked, id];
-      else { msg.textContent = 'Maximaal 3 kleuren voor de 3-pack. Deselecteer er eerst één.'; return; }
+    else if (d > 0) {
+      if (picked.length >= m.size) { msg.textContent = `Je ${m.label} is vol. Haal eerst een handdoek weg met −.`; return; }
+      picked = [...picked, id];
+    } else {
+      const i = picked.lastIndexOf(id);
+      if (i < 0) return;
+      picked = picked.filter((_, k) => k !== i);
     }
     msg.textContent = '';
     render();
   }
-  function orderedPicked() { return COLORS.map(c => c.id).filter(id => picked.includes(id)); }
+  // in de volgorde van de collectie, dezelfde kleuren naast elkaar
+  function orderedPicked() { return COLORS.flatMap(c => picked.filter(id => id === c.id)); }
+  // bv. "2× Night Match, Sky"
+  function colorList(ids) {
+    return COLORS.map(c => [c.name, ids.filter(id => id === c.id).length])
+      .filter(([, n]) => n)
+      .map(([name, n]) => (n > 1 ? n + '× ' : '') + name)
+      .join(', ');
+  }
 
   function render() {
     const m = MODES[mode];
     document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.mode === mode)));
-    document.getElementById('shopNote').textContent = m.note;
+    document.getElementById('shopNote').innerHTML = m.note +
+      (m.size > 1 ? `<span class="pick-count">${picked.length} van ${m.size} gekozen</span>` : '');
+    const isFull = picked.length >= m.size;
     document.getElementById('chips').innerHTML = COLORS.map(c => {
-      const on = picked.includes(c.id);
-      return `<button class="chip" data-id="${c.id}" aria-pressed="${on}" ${mode === 'full' ? 'disabled' : ''}>
+      if (mode === 'single') {
+        return `<button class="chip" type="button" data-id="${c.id}" aria-pressed="${picked.includes(c.id)}">
         <img src="${img(c.img)}" alt="">
         <span><span class="cn">${c.name}</span><br><span class="cc">${c.sub}</span></span>
         <span class="tick">✓</span></button>`;
+      }
+      const n = countOf(c.id);
+      return `<div class="chip pack${n ? ' on' : ''}" data-id="${c.id}" role="group" aria-label="${c.name}">
+        <img src="${img(c.img)}" alt="">
+        <span class="info"><span class="cn">${c.name}</span><span class="cc">${c.sub}</span>
+          <span class="stepper">
+            <button type="button" data-step="-1" aria-label="${c.name}: één minder"${n ? '' : ' aria-disabled="true"'}>−</button>
+            <output>${n}</output>
+            <button type="button" data-step="1" aria-label="${c.name}: één meer"${isFull ? ' aria-disabled="true"' : ''}>+</button>
+          </span>
+        </span></div>`;
     }).join('');
     const sel = orderedPicked();
     document.getElementById('preview').innerHTML = sel.map(id => `<img src="${img(byId(id).img)}" alt="${byId(id).name}">`).join('');
     document.getElementById('sumLabel').textContent = m.label;
     document.getElementById('sumPrice').textContent = euro(m.price);
-    document.getElementById('sumColors').textContent = sel.length ? sel.map(id => byId(id).name).join(', ') : '-';
+    document.getElementById('sumColors').textContent = sel.length ? colorList(sel) : '-';
     document.getElementById('sumTotal').textContent = euro(m.price);
   }
 
   document.getElementById('chips').addEventListener('click', e => {
     const chip = e.target.closest('.chip');
-    if (chip && !chip.disabled) toggleColor(chip.dataset.id);
+    if (!chip) return;
+    const btn = e.target.closest('[data-step]');
+    if (!btn && e.target.closest('.stepper')) return;   // klik naast de knoppen: niets doen
+    const id = chip.dataset.id, d = btn ? Number(btn.dataset.step) : 1;
+    const hadFocus = document.activeElement === (btn || chip);
+    pick(id, d);
+    // focus terugzetten na het opnieuw tekenen, zodat je met het toetsenbord verder kunt
+    if (hadFocus) {
+      const again = document.querySelector(`#chips .chip[data-id="${id}"]`);
+      (btn ? again.querySelector(`[data-step="${d}"]`) : again).focus();
+    }
   });
   document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => setMode(t.dataset.mode)));
 
@@ -566,7 +557,11 @@
     const m = MODES[mode];
     const msg = document.getElementById('shopMsg');
     const colors = orderedPicked();
-    if (colors.length !== m.min) { msg.textContent = mode === 'triple' ? 'Kies precies 3 kleuren voor de 3-pack.' : 'Kies eerst een kleur.'; return; }
+    if (colors.length !== m.size) {
+      const left = m.size - colors.length;
+      msg.textContent = `Kies nog ${left} ${left === 1 ? 'handdoek' : 'handdoeken'} voor je ${m.label}.`;
+      return;
+    }
     const key = mode + ':' + colors.join(',');
     const line = cart.find(l => l.key === key);
     if (line) line.qty++; else cart.push({ key, mode, colors, price: m.price, qty: 1 });
@@ -584,7 +579,7 @@
         <div class="stack">${l.colors.map(id => `<img src="${img(byId(id).img)}" alt="">`).join('')}</div>
         <div>
           <b>${MODES[l.mode].label}</b>
-          <small>${l.colors.map(id => byId(id).name).join(', ')}</small>
+          <small>${colorList(l.colors)}</small>
           <div class="qty">
             <button data-act="dec" data-i="${i}" aria-label="Minder">−</button>
             <span>${l.qty}</span>
